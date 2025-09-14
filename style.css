@@ -225,6 +225,7 @@ header.sticky .nav-bar{
     margin-right: auto;
     padding: 4rem 2rem;
     flex-direction: column;
+   
 }
 
 .home .home-container{
@@ -232,6 +233,7 @@ header.sticky .nav-bar{
     justify-content: space-between;
     align-items: center;
     width: 100%;
+
 }
 
 .home-container .media-icons {
@@ -252,6 +254,32 @@ header.sticky .nav-bar{
     font-weight: 600;
     line-height: 70px;
 }
+
+/* Float-away effect for home text */
+.home .info .floatable {
+    display: inline-block; /* allow transforms per-word/line */
+    transition: transform 0.8s cubic-bezier(.2,.9,.2,1), opacity 0.6s ease;
+    will-change: transform, opacity;
+}
+
+.home .info .floatable.float-away {
+    transform: translate3d(var(--tx, 0px), var(--ty, -60px), 0) rotate(var(--rot, 0deg)) scale(0.98);
+    opacity: 0.02;
+}
+
+/* Per-word floatable spans: small right margin to preserve word spacing */
+.home .info .floatable-word {
+    display: inline-block;
+    margin-right: 4px;
+}
+
+/* Ensure CTA buttons are not impacted */
+.home .info .btn, .home .info .btn * {
+    transform: none !important;
+    opacity: 1 !important;
+}
+
+/* reverse animation when returning: we remove class in JS which triggers transition back */
 
 .home-container .info h3{  
     color: var(--third-color);
@@ -286,8 +314,9 @@ header.sticky .nav-bar{
     position: relative;
 }
 .home-container .home-img img{
-    width: 100%;
-    transform: translate(0, 0);
+    width: 50%;
+    transform: translate(350px, 0);
+
 }
 
 .home .scroll-down{
@@ -345,6 +374,7 @@ header.sticky .nav-bar{
     font-weight: 800;
     margin-bottom: 2rem;
     background: linear-gradient(to top, transparent 0%, var(--first-color) 70%);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     opacity: 0.1;
@@ -542,20 +572,24 @@ header.sticky .nav-bar{
 }
 
 .bar .html:before{
-    width: 100%;
+    width: 50%;
 }
 .bar .css:before{
-    width: 100%;
+    width: 60%;
 }
 .bar .javascript:before{
     width: 100%;
 }
 .bar .F:before{
-    width: 100%;
+    width: 40%;
 }
 .bar .C:before{
+    width: 40%;
+}
+.bar .p:before{
     width: 80%;
 }
+
 
 .bar img{
     max-width: 100%;
@@ -881,6 +915,7 @@ header.sticky .nav-bar{
     font-size: 4.2em;
     font-weight: 700;
     background: linear-gradient(to top, transparent 0%, var(--first-color) 30%);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     opacity: .9;
@@ -974,6 +1009,19 @@ header.sticky .nav-bar{
     cursor: pointer;
 }
 
+/* Small button variant for inline controls */
+.btn.small{
+    padding: 8px 12px;
+    font-size: 0.9em;
+    margin-top: 10px;
+    border-radius: 6px;
+}
+.about-edit-controls{
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+}
+
 /* Footer */
 footer {
     display: flex;
@@ -1003,6 +1051,7 @@ footer a {
     font-size: 3em;
     font-weight: 600;
     background: linear-gradient(to top, transparent 0%, #fff 50%);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     opacity: .8;
